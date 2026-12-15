@@ -21,6 +21,9 @@ app = FastAPI(
     description="AI-powered B2B lead scoring agent. Extracts signals from raw inquiry text, scores leads 0–100, classifies them as Distributor or End Customer, and recommends next actions.",
     version="1.0.0",
 )
+@app.get("/health")
+def health():
+    return {"status": "ok"}
 
 @app.post("/qualify", response_model=QualifyResponse)
 def qualify(lead:LeadInput):
